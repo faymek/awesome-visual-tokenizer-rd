@@ -1,0 +1,49 @@
+Series_ID,Series,Family,Description,Hidden
+adatok-adaptive,AdaTok,AdaTok,Primary image-conditioned adaptive-token operating point.,false
+adatok-fixed-ablation,AdaTok fixed-length ablation,AdaTok,Hidden fixed-token-count ablation.,true
+atoken,AToken,AToken,Primary AToken rate–distortion series.,false
+coda,CODA,CODA,Primary CODA rate–distortion series.,false
+cosmos,Cosmos,Cosmos,Primary Cosmos rate–distortion series.,false
+flextok-d18-d28-in1k,FlexTok d18–d28,FlexTok,Official ImageNet-1K reconstruction curve from one flexible-length checkpoint.,false
+flextok-legacy-secondary,FlexTok,FlexTok,Standalone paper-reported checkpoint; intentionally isolated from the official d18–d28 prefix curve.,false
+flowmo,FlowMo,FlowMo,Primary FlowMo rate–distortion series.,false
+gear,GEAR,GEAR,Primary GEAR rate–distortion series.,false
+gigatok,GigaTok,GigaTok,Primary GigaTok rate–distortion series.,false
+ibq-codebook-ablation,IBQ codebook ablation,IBQ,Hidden codebook-size ablation.,true
+ibq-main,IBQ,IBQ,Primary IBQ reconstruction series.,false
+llamagen,LlamaGen,LlamaGen,Primary LlamaGen rate–distortion series.,false
+magvit-v2,MAGVIT-v2,MAGVIT-v2,Primary MAGVIT-v2 rate–distortion series.,false
+maskbit,MaskBiT,MaskBiT,Primary MaskBiT rate–distortion series.,false
+maskgit,MaskGIT,MaskGIT,Primary MaskGIT rate–distortion series.,false
+mergetok,MergeTok,MergeTok,Primary MergeTok rate–distortion series.,false
+omnitok-vq,OmniTok-VQ,OmniTok-VQ,Primary OmniTok-VQ rate–distortion series.,false
+open-magvit2,Open-MAGVIT2,Open-MAGVIT2,Primary Open-MAGVIT2 rate–distortion series.,false
+rqgan,RQGAN,RQGAN,Primary RQGAN rate–distortion series.,false
+sd-vqgan,SD-VQGAN,SD-VQGAN,Primary SD-VQGAN rate–distortion series.,false
+selftok-main,SelfTok,SelfTok,Primary SelfTok token-count series.,false
+selftok-no-renderer-ablation,SelfTok without one-step renderer,SelfTok,Hidden decoder ablation without the one-step renderer.,true
+semhitok,SemHiTok,SemHiTok,Primary SemHiTok rate–distortion series.,false
+semtok,SemTok,SemTok,Primary SemTok rate–distortion series.,false
+sit-base,SIT,SIT,Primary Spectral Image Tokenizer scale series.,false
+sit-scale-causal,SIT-SC,SIT,Scale-causal Spectral Image Tokenizer variant.,false
+ta-titok,TA-TiTok,TA-TiTok,Primary TA-TiTok rate–distortion series.,false
+titok-final,TiTok,TiTok,"Final TiTok L-32, B-64, and S-128 paper checkpoints.",false
+titok-b-preliminary,TiTok-B preliminary,TiTok,Hidden stage-1 token-count ablation.,true
+titok-l-preliminary,TiTok-L preliminary,TiTok,Hidden stage-1 token-count ablation.,true
+titok-s-preliminary,TiTok-S preliminary,TiTok,Hidden stage-1 token-count ablation.,true
+tokenbridge-train-ablation,TokenBridge B-level train ablation,TokenBridge,Hidden quantization-level ablation evaluated on the training set.,true
+tokenbridge-main,TokenBridge,TokenBridge,Primary validation-set TokenBridge result.,false
+tokenflow,TokenFlow,TokenFlow,Primary TokenFlow rate–distortion series.,false
+unitok-initialization,UniTok,UniTok,Random and pretrained initialization comparison.,false
+var,VAR,VAR,Primary VAR rate–distortion series.,false
+vfmtok-controlled-token-sweep,VFMTok controlled token sweep,VFMTok,Hidden controlled token-count study.,true
+vit-vqgan,ViT-VQGAN,ViT-VQGAN,Primary ViT-VQGAN rate–distortion series.,false
+vqgan,VQGAN,VQGAN,Primary VQGAN rate–distortion series.,false
+vqgan-lc-codebook-ablation,VQGAN-LC codebook ablation,VQGAN-LC,Hidden codebook-size ablation.,true
+vqgan-lc-main,VQGAN-LC,VQGAN-LC,Primary VQGAN-LC rate–distortion series.,false
+xqgan-msbr10p2,XQGAN MSBR10P2,XQGAN,XQGAN MSBR10P2 rate–distortion series.,false
+xqgan-msvr10p2,XQGAN MSVR10P2,XQGAN,XQGAN MSVR10P2 rate–distortion series.,false
+xqgan-vp2,XQGAN VP2,XQGAN,XQGAN VP2 rate–distortion series.,false
+onedpiece-s-256,One-D-Piece S-256,One-D-Piece,Paper-reported ImageNet-1K prefix curve from the flexible-length S-256 checkpoint.,false
+onedpiece-b-256,One-D-Piece B-256,One-D-Piece,Paper-reported ImageNet-1K prefix curve from the flexible-length B-256 checkpoint.,false
+onedpiece-l-256,One-D-Piece L-256,One-D-Piece,Paper-reported ImageNet-1K prefix curve from the flexible-length L-256 checkpoint.,false

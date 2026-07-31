@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+plot.html
+tmp/
+_site/
+__pycache__/
+*.pyc
+.venv/

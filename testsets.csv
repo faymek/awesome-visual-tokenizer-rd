@@ -1,0 +1,11 @@
+Testset,Dataset,Input_Width,Input_Height,Resolution_Policy,Evaluation_Details,Notes
+COCO-1024,MS-COCO 2017,,1024,height 1024; aspect ratio retained,"Cosmos Tokenizer Table 8 evaluation on the 5,000-image COCO val2017 subset.",Width varies; fixed-downsampling nominal bpp is resolution-independent.
+COCO-256,MS-COCO 2017,256,256,resize/crop to 256×256,Paper-specific COCO val2017 reconstruction at 256×256.,Protocol details are source-paper specific.
+COCO-Native,MS-COCO 2017,,,original/native resolution,Paper-specific native-resolution COCO val2017 reconstruction.,Protocol details are source-paper specific.
+FFHQ-256,FFHQ,256,256,256×256,VQGAN-LC paper reconstruction protocol on FFHQ.,Paper-specific evaluation; not a strict comparison with ImageNet.
+ImageNet-1024,ImageNet-1K,1024,1024,1024×1024,Paper-specific ImageNet-1K reconstruction at 1024×1024; preprocessing and metric implementations are source-specific.,Testset combines dataset and input resolution; paper protocols remain heterogeneous.
+ImageNet-128,ImageNet-1K,128,128,128×128,Paper-specific ImageNet validation reconstruction at 128×128.,Testset combines dataset and input resolution; paper protocols remain heterogeneous.
+ImageNet-256,ImageNet-1K,256,256,256×256 in the legacy seed; crop/resize details not yet recorded,Paper-specific ImageNet-1K reconstruction at 256×256; preprocessing and metric implementations are source-specific.,Testset combines dataset and input resolution; paper protocols remain heterogeneous.
+ImageNet-384,ImageNet-1K,384,384,384×384,Paper-specific ImageNet-1K reconstruction at 384×384; preprocessing and metric implementations are source-specific.,Testset combines dataset and input resolution; paper protocols remain heterogeneous.
+ImageNet-512,ImageNet-1K,512,512,512×512,Paper-specific ImageNet-1K reconstruction at 512×512; preprocessing and metric implementations are source-specific.,Testset combines dataset and input resolution; paper protocols remain heterogeneous.
+ImageNet-Native,ImageNet-1K,,,original/native resolution,Paper-specific native-resolution ImageNet validation reconstruction.,Nominal bpp can still be resolution-independent for fixed spatial downsampling.
