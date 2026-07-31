@@ -25,19 +25,18 @@
     />
     <meta name="twitter:image" content="https://faymek.github.io/awesome-visual-tokenizer-rd/assets/hero-rate-distortion-grid.png" />
     <title>Visual Tokenizer R–D Index</title>
-    <link rel="stylesheet" href="styles.css?v=20260731-1" />
+    <link rel="stylesheet" href="styles.css?v=20260801-1" />
   </head>
   <body>
     <a class="skip-link" href="#explorer">Skip to explorer</a>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Visual Tokenizer R–D Index home">
-        <span class="brand-mark" aria-hidden="true">AT</span>
+        <span class="brand-mark" aria-hidden="true">RD</span>
         <span>Visual Tokenizer R–D Index</span>
       </a>
       <nav aria-label="Primary navigation">
         <a href="#explorer">Explorer</a>
         <a href="#cards">Model cards</a>
-        <a href="#methodology">Data model</a>
         <a href="Revisiting%20Discrete%20Image%20Tokenization%20from%20a%20Rate-Distortion%20Perspective.pdf">Paper</a>
         <a href="https://github.com/faymek/awesome-visual-tokenizer-rd">GitHub</a>
       </nav>
@@ -93,6 +92,12 @@
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#explorer">Explore visual models</a>
+            <a
+              class="button button-secondary"
+              href="Revisiting%20Discrete%20Image%20Tokenization%20from%20a%20Rate-Distortion%20Perspective.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >Read the paper ↗</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -344,46 +349,6 @@
         </div>
       </section>
 
-      <section class="methodology" id="methodology" aria-labelledby="methodology-title">
-        <div>
-          <p class="eyebrow">Read before comparing</p>
-          <h2 id="methodology-title">Comparable by construction.</h2>
-        </div>
-        <div class="methodology-grid">
-          <article>
-            <span>01</span>
-            <h3>Four data layers</h3>
-            <p>
-              Family and model identity, RD series, operating-point measurements, and
-              testsets are linked by stable IDs instead of duplicated labels.
-            </p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>Evidence stays separate</h3>
-            <p>
-              Paper-reported and project-reproduced values use separate evidence states
-              and are never silently mixed.
-            </p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>Reference, not ranking</h3>
-            <p>
-              Paper-reported values remain visible for research navigation without being
-              presented as a protocol-controlled unified leaderboard.
-            </p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>Systems metrics belong here</h3>
-            <p>
-              The schemas reserve image and video rate fields, runtime, memory, compute,
-              and codebook metadata. Unknown values remain blank instead of being estimated.
-            </p>
-          </article>
-        </div>
-      </section>
     </main>
 
     <footer>

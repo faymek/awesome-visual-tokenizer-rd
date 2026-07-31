@@ -335,20 +335,6 @@ td code { color: #4b4b45; font-size: 11px; }
 .radar-card > p:last-of-type { color: #4f4f48; font-size: 14px; }
 .radar-token-form { display: inline-flex; align-self: flex-start; margin: 18px 0 0; padding: 4px 8px; color: var(--blue); border: 1px solid rgba(36, 107, 120, .32); font-size: 11px; font-weight: 800; }
 
-.methodology {
-  display: grid;
-  grid-template-columns: minmax(240px, .7fr) minmax(0, 1.3fr);
-  gap: clamp(40px, 8vw, 130px);
-  padding: 100px clamp(20px, 6vw, 88px);
-  color: white;
-  background: var(--ink);
-}
-.methodology .eyebrow { color: #f09a82; }
-.methodology-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: #4b4b45; }
-.methodology article { padding: 26px; background: var(--ink); }
-.methodology article span { color: #f09a82; font-family: Georgia, serif; font-size: 13px; }
-.methodology h3 { margin: 34px 0 10px; font-family: Georgia, serif; font-size: 24px; font-weight: 500; }
-.methodology article p { color: #aaa99f; font-size: 14px; }
 footer { display: flex; justify-content: space-between; gap: 30px; padding: 28px clamp(20px, 6vw, 88px); color: var(--muted); border-top: 1px solid #383833; background: var(--ink); font-size: 12px; }
 
 @media (max-width: 960px) {
@@ -357,7 +343,6 @@ footer { display: flex; justify-content: space-between; gap: 30px; padding: 28px
   .explorer-grid { grid-template-columns: 1fr; }
   .filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 18px; }
   .filter-heading, .filter-note { grid-column: 1 / -1; }
-  .methodology { grid-template-columns: 1fr; }
   .recent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .radar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -376,7 +361,6 @@ footer { display: flex; justify-content: space-between; gap: 30px; padding: 28px
   .filters { display: block; }
   .chart-panel { padding: 16px; }
   .chart-wrap { height: 405px; }
-  .methodology-grid { grid-template-columns: 1fr; }
   .recent-intro { grid-template-columns: 1fr; }
   .recent-toolbar { align-items: stretch; flex-direction: column; }
   .recent-toolbar label, .card-toolbar label:first-child { width: 100%; }
