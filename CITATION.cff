@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this index, please cite the repository."
+title: "Visual Tokenizer R-D Index"
+type: software
+authors:
+  - family-names: Feng
+    given-names: Faymek
+license: MIT
+repository-code: "https://github.com/faymek/awesome-visual-tokenizer-rd"
+url: "https://faymek.github.io/awesome-visual-tokenizer-rd/"
+abstract: >-
+  A source-aware index of image and video tokenizers organized around
+  representation rate, reconstruction quality, and efficiency.

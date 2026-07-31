@@ -1,0 +1,54 @@
+name: Deploy static site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source data
+        run: |
+          node scripts/validate-data.mjs
+          node scripts/validate-video-data.mjs
+          node --check app.js
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: validate
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage public files
+        run: |
+          mkdir _site
+          mkdir _site/assets
+          cp index.html styles.css app.js .nojekyll _site/
+          cp "Revisiting Discrete Image Tokenization from a Rate-Distortion Perspective.pdf" _site/
+          cp models.csv series.csv measurements.csv testsets.csv recent-works.csv _site/
+          cp video-models.csv video-series.csv video-measurements.csv video-testsets.csv video-recent-works.csv _site/
+          cp assets/hero-rate-distortion-grid.webp assets/hero-rate-distortion-grid.png _site/assets/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
