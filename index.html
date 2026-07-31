@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An open, source-aware explorer for image and video tokenizer rate-distortion results."
+    />
+    <meta name="theme-color" content="#f4f1e8" />
+    <link rel="canonical" href="https://faymek.github.io/awesome-visual-tokenizer-rd/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Visual Tokenizer R–D Index" />
+    <meta
+      property="og:description"
+      content="Explore image and video tokenizers through representation rate, reconstruction quality, and efficiency."
+    />
+    <meta property="og:url" content="https://faymek.github.io/awesome-visual-tokenizer-rd/" />
+    <meta property="og:image" content="https://faymek.github.io/awesome-visual-tokenizer-rd/assets/hero-rate-distortion-grid.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Visual Tokenizer R–D Index" />
+    <meta
+      name="twitter:description"
+      content="A source-aware index of image and video tokenizer rate–distortion results."
+    />
+    <meta name="twitter:image" content="https://faymek.github.io/awesome-visual-tokenizer-rd/assets/hero-rate-distortion-grid.png" />
+    <title>Visual Tokenizer R–D Index</title>
+    <link rel="stylesheet" href="styles.css?v=20260731-1" />
+  </head>
+  <body>
+    <a class="skip-link" href="#explorer">Skip to explorer</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Visual Tokenizer R–D Index home">
+        <span class="brand-mark" aria-hidden="true">AT</span>
+        <span>Visual Tokenizer R–D Index</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#explorer">Explorer</a>
+        <a href="#cards">Model cards</a>
+        <a href="#methodology">Data model</a>
+        <a href="Revisiting%20Discrete%20Image%20Tokenization%20from%20a%20Rate-Distortion%20Perspective.pdf">Paper</a>
+        <a href="https://github.com/faymek/awesome-visual-tokenizer-rd">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <p class="eyebrow">Open visual tokenizer index</p>
+          <h1 id="hero-title">
+            <span class="hero-title-line">Rate–Distortion</span>
+            <em>
+              <span class="hero-title-line">Trade-offs in</span>
+              <span class="hero-title-line">Visual Tokenizers</span>
+            </em>
+          </h1>
+          <aside class="formula-card" aria-label="Rate-distortion information budget">
+            <p class="formula-label">Maximum-entropy proxy · uniform coding</p>
+            <div id="image-formula" class="formula">
+              <span>bpp</span>
+              <span class="equals">=</span>
+              <span class="fraction">
+                <span>N · log<sub>2</sub>|C|</span>
+                <span>H · W</span>
+              </span>
+            </div>
+            <div id="video-formula" class="formula" hidden>
+              <span>bpp</span>
+              <span class="equals">=</span>
+              <span class="fraction">
+                <span>N · log<sub>2</sub>|C|</span>
+                <span>T · H · W</span>
+              </span>
+            </div>
+            <p>
+              Tokenizer training often encourages high codebook utilization, pushing
+              marginal symbols toward the maximum-entropy, uniform case. Treating each
+              token as log<sub>2</sub>|C| bits therefore gives a transparent proxy for
+              the information rate through the discrete bottleneck. For video,
+              <em>N</em> counts all tokens produced from a <em>T</em>-frame clip, so a
+              causal tokenizer’s uncompressed first temporal step remains in the rate.
+              Spatial and temporal dependencies may still lower the entropy-coded rate
+              of a final bitstream.
+            </p>
+          </aside>
+          <p class="hero-copy">
+            Shannon’s rate–distortion theory sets the limit: a finite information
+            budget imposes a floor on distortion—and a ceiling on reconstruction
+            quality. For visual tokenizers, token count and codebook size define that
+            nominal budget. Compare how image and video tokenizers trade representation
+            rate against reconstruction quality and compute, with evaluation conditions
+            kept visible.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#explorer">Explore visual models</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <figure class="hero-illustration">
+            <img
+              src="assets/hero-rate-distortion-grid.webp?v=1"
+              alt="A complete flower, bird, and courtyard illustration overlaid with a visible eight-by-eight grid."
+              width="1024"
+              height="1024"
+              fetchpriority="high"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="scope-strip" aria-label="Project status">
+        <div><span id="family-count">—</span><small>model families</small></div>
+        <div><span id="point-count">—</span><small>reported operating points</small></div>
+        <div><span id="testset-count">—</span><small>testsets</small></div>
+        <div><span>Image &amp; Video</span><small>modalities</small></div>
+      </section>
+
+      <section class="explorer-section" id="explorer" aria-labelledby="explorer-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Rate–distortion explorer</p>
+            <h2 id="explorer-title">Image tokenizers</h2>
+          </div>
+          <div class="modality-tabs" aria-label="Modality">
+            <button id="image-tab" class="tab active" type="button" aria-pressed="true">Image</button>
+            <button id="video-tab" class="tab" type="button" aria-pressed="false">Video</button>
+          </div>
+        </div>
+
+        <div class="explorer-grid">
+          <aside class="filters" aria-label="Chart filters">
+            <div class="filter-heading">
+              <h3>Filter</h3>
+              <button id="reset-filters" class="text-button" type="button">Reset</button>
+            </div>
+
+            <label id="layout-filter-wrap">
+              Search models
+              <input id="search" type="search" placeholder="e.g. TiTok" autocomplete="off" />
+            </label>
+
+            <label>
+              Metric
+              <select id="metric">
+                <option value="rFID">rFID ↓</option>
+                <option value="PSNR">PSNR ↑</option>
+                <option value="SSIM">SSIM ↑</option>
+                <option value="LPIPS">LPIPS ↓</option>
+                <option value="FID">FID ↓</option>
+                <option value="CER">CER ↓</option>
+                <option value="WER">WER ↓</option>
+                <option value="bppe">Entropy-coded bppe ↓</option>
+                <option value="Encode_Latency_ms">Encode latency ↓</option>
+                <option value="Decode_Latency_ms">Decode latency ↓</option>
+                <option value="Peak_Memory_MB">Peak memory ↓</option>
+                <option value="Decoder_GMACs">Decoder GMACs ↓</option>
+                <option value="Codebook_Utilization">Codebook utilization ↑</option>
+              </select>
+            </label>
+
+            <label>
+              Testset
+              <select id="testset-filter">
+                <option value="all">All testsets</option>
+              </select>
+            </label>
+
+            <label>
+              Token layout
+              <select id="layout-filter">
+                <option value="all">All layouts</option>
+                <option value="1d">1D</option>
+                <option value="2d">2D</option>
+                <option value="multi-scale">Multi-scale</option>
+                <option value="3d">3D grid</option>
+              </select>
+            </label>
+
+            <fieldset>
+              <legend>Publication year</legend>
+              <div class="range-row">
+                <input id="year-min" type="number" inputmode="numeric" aria-label="Minimum year" />
+                <span>to</span>
+                <input id="year-max" type="number" inputmode="numeric" aria-label="Maximum year" />
+              </div>
+            </fieldset>
+
+            <label id="complexity-filter-wrap">
+              Maximum parameters
+              <select id="params-max">
+                <option value="Infinity">Any / unknown included</option>
+                <option value="100">≤ 100M</option>
+                <option value="300">≤ 300M</option>
+                <option value="1000">≤ 1B</option>
+                <option value="3000">≤ 3B</option>
+              </select>
+            </label>
+
+            <label id="complexity-data-wrap">
+              Complexity data
+              <select id="complexity-filter">
+                <option value="all">All points</option>
+                <option value="reported">GMACs reported</option>
+                <option value="missing">GMACs missing</option>
+              </select>
+            </label>
+
+            <label class="checkbox-label">
+              <input id="verified-only" type="checkbox" />
+              Verified testset only
+            </label>
+
+            <div class="filter-note">
+              Paper-reported results are shown for reference, but evaluation protocols
+              may differ across papers.
+            </div>
+          </aside>
+
+          <div class="chart-panel">
+            <div class="chart-toolbar">
+              <div>
+                <h3 id="chart-title">bpp vs rFID</h3>
+                <p id="chart-summary" aria-live="polite">Loading data…</p>
+              </div>
+              <div class="chart-actions">
+                <button id="clear-selection" class="button button-secondary small" type="button" hidden>Clear selection</button>
+                <label class="checkbox-label compact">
+                  <input id="log-scale" type="checkbox" checked />
+                  <span id="log-scale-label">Log bpp</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="rd-chart" role="img" aria-label="Rate-distortion scatter plot"></canvas>
+              <div id="brush-selection" class="brush-selection" hidden aria-hidden="true"></div>
+              <div id="chart-empty" class="chart-empty" hidden>No matching data points.</div>
+              <div id="tooltip" class="tooltip" hidden></div>
+            </div>
+
+            <div class="legend" aria-label="Chart legend">
+              <span id="legend-1d"><i class="dot dot-1d"></i>1D</span>
+              <span id="legend-2d"><i class="dot dot-2d"></i>2D</span>
+              <span id="legend-multi"><i class="dot dot-multi-scale"></i>Multi-scale</span>
+              <span id="legend-3d" hidden><i class="dot dot-3d"></i>3D grid</span>
+              <span class="brush-hint">Click a point for its family card · drag to box-select.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-panel">
+          <div class="table-heading">
+            <div>
+              <h3>Visible data</h3>
+              <p>Family groups methods; Series defines curve membership; Model and Operating point identify each result.</p>
+            </div>
+            <button id="download-filtered" class="button button-secondary small" type="button">
+              Download filtered CSV
+            </button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th><button data-sort="Family">Family</button></th>
+                  <th><button data-sort="Model">Model</button></th>
+                  <th><button data-sort="Year">Year</button></th>
+                  <th><button data-sort="Testset">Testset</button></th>
+                  <th><button data-sort="Token_Layout">Layout</button></th>
+                  <th><button id="budget-column" data-sort="Tokens">Tokens</button></th>
+                  <th><button data-sort="Params_M">Params</button></th>
+                  <th><button id="rate-column" data-sort="bpp">bpp</button></th>
+                  <th><button id="primary-metric-column" data-sort="rFID">rFID ↓</button></th>
+                  <th><button data-sort="PSNR">PSNR ↑</button></th>
+                  <th><button data-sort="SSIM">SSIM ↑</button></th>
+                  <th><button data-sort="LPIPS">LPIPS ↓</button></th>
+                </tr>
+              </thead>
+              <tbody id="data-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="recent-section" id="cards" aria-labelledby="cards-title">
+        <div class="recent-intro">
+          <div>
+            <p class="eyebrow">Family-level paper catalog</p>
+            <h2 id="cards-title">Model Cards</h2>
+          </div>
+          <p>
+            Search the catalog by paper, model, layout, or quantizer. Each family card
+            collects its series, variants, operating points, source paper, code, and license in
+            one stable destination.
+          </p>
+        </div>
+
+        <div class="recent-toolbar card-toolbar">
+          <label>
+            Search cards
+            <input id="card-search" type="search" placeholder="e.g. TiTok, FSQ, multi-scale" autocomplete="off" />
+          </label>
+          <label>
+            Year
+            <select id="card-year">
+              <option value="all">All years</option>
+            </select>
+          </label>
+          <label>
+            Token layout
+            <select id="card-layout">
+              <option value="all">All layouts</option>
+              <option value="1d">1D</option>
+              <option value="2d">2D</option>
+              <option value="multi-scale">Multi-scale</option>
+              <option value="3d">3D grid</option>
+              <option value="unknown">Other / unknown</option>
+            </select>
+          </label>
+          <label>
+            Quantizer
+            <select id="card-quantizer">
+              <option value="all">All quantizers</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="card-catalog-status">
+          <p id="card-summary" aria-live="polite">Loading model cards…</p>
+          <button id="reset-card-filters" class="text-button" type="button">Reset card filters</button>
+        </div>
+
+        <div id="model-card-grid" class="recent-grid"></div>
+
+        <div id="video-radar" class="radar-section" hidden>
+          <div class="radar-heading">
+            <div>
+              <p class="eyebrow">Broader research map</p>
+              <h3>Video tokenizer radar</h3>
+            </div>
+            <p>Verified papers remain discoverable here when their metrics are not safe to merge into the reconstruction explorer.</p>
+          </div>
+          <div id="video-radar-grid" class="radar-grid"></div>
+        </div>
+      </section>
+
+      <section class="methodology" id="methodology" aria-labelledby="methodology-title">
+        <div>
+          <p class="eyebrow">Read before comparing</p>
+          <h2 id="methodology-title">Comparable by construction.</h2>
+        </div>
+        <div class="methodology-grid">
+          <article>
+            <span>01</span>
+            <h3>Four data layers</h3>
+            <p>
+              Family and model identity, RD series, operating-point measurements, and
+              testsets are linked by stable IDs instead of duplicated labels.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Evidence stays separate</h3>
+            <p>
+              Paper-reported and project-reproduced values use separate evidence states
+              and are never silently mixed.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Reference, not ranking</h3>
+            <p>
+              Paper-reported values remain visible for research navigation without being
+              presented as a protocol-controlled unified leaderboard.
+            </p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Systems metrics belong here</h3>
+            <p>
+              The schemas reserve image and video rate fields, runtime, memory, compute,
+              and codebook metadata. Unknown values remain blank instead of being estimated.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Visual Tokenizer R–D Index · a community-maintained, source-aware index.</p>
+      <p>Data is for research navigation, not a protocol-controlled leaderboard.</p>
+    </footer>
+
+    <script src="app.js?v=20260731-1" defer></script>
+  </body>
+</html>
