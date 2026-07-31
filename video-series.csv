@@ -1,0 +1,20 @@
+Series_ID,Series,Family,Description,Hidden
+cogvideox-vae,CogVideoX VAE,CogVideoX,Cosmos TokenBench and DAVIS reconstruction evaluation.,false
+cosmos-cv,Cosmos continuous video,Cosmos-CV,Official continuous checkpoints across fixed spatiotemporal compression ratios.,false
+cosmos-dv,Cosmos discrete video,Cosmos-DV,Official FSQ checkpoints across fixed spatiotemporal compression ratios.,false
+omnitokenizer-vae,OmniTokenizer continuous,OmniTokenizer,Continuous VAE evaluated by the Cosmos Tokenizer benchmark.,false
+omnitokenizer-vq,OmniTokenizer discrete,OmniTokenizer,Discrete VQVAE evaluated by the Cosmos Tokenizer benchmark.,false
+videogpt,VideoGPT,VideoGPT,Discrete VQ tokenizer evaluated by the Cosmos Tokenizer benchmark.,false
+vidtok-continuous,VidTok continuous,VidTok,Official v1.0 KL checkpoint sweep on MCL-JCV.,false
+vidtok-discrete,VidTok discrete,VidTok,Official v1.0 FSQ checkpoint sweep on MCL-JCV.,false
+infotok-flex,InfoTok-Flex,InfoTok,Flexible-rate operating points on InfoTok's TokenBench and DAVIS protocols.,false
+infotok,InfoTok,InfoTok,Fixed operating points on InfoTok's TokenBench and DAVIS protocols.,false
+adaptok,AdapTok,AdapTok,Adaptive total-token budgets on 16x128x128 UCF-101 clips.,false
+evatok,EVATok,EVATok,Adaptive retained-token checkpoints on 16x128x128 clips.,false
+hitvideo,HiTVideo,HiTVideo,Paper-reported Pexels validation operating point.,false
+coordtok,CoordTok,CoordTok,Long-video continuous coordinate-token budgets.,false
+tivtok,TivTok,TivTok,Global continuous token-count sweep on UCF-101.,false
+bsq-vit,BSQ-ViT,BSQ-ViT,VQ and binary spherical quantization variants on UCF-101 and MCL-JCV.,false
+atoken,AToken,AToken,Continuous and discrete supplementary reconstruction results.,false
+promag,ProMAG,ProMAG,Temporal compression sweep for a continuous causal tokenizer.,false
+pyratok,PyraTok,PyraTok,Language-aligned pyramidal tokenizer reconstruction result.,false

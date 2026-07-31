@@ -1,0 +1,20 @@
+Testset,Dataset,Input_Frames,Input_Width,Input_Height,Sample_FPS,Resolution_Policy,Evaluation_Details,Source_URL,Notes
+DAVIS-Video,DAVIS,,,,,paper-specific native clips,Cosmos Tokenizer official video reconstruction benchmark.,https://research.nvidia.com/labs/cosmos-lab/cosmos-tokenizer/,Metrics are comparable only within the stated Cosmos evaluation.
+TokenBench-Video,TokenBench,,,,,benchmark-native clips,Cosmos Tokenizer official TokenBench reconstruction benchmark.,https://github.com/NVlabs/TokenBench,Metrics are comparable only within the stated Cosmos evaluation.
+MCL-JCV-256,MCL-JCV,17,256,256,30,17 frames for causal; 16 for noncausal,VidTok evaluates 30 test videos; noncausal checkpoints use 16 input frames.,https://github.com/microsoft/VidTok#performance,Input_Frames in this row records the causal setting; each noncausal measurement overrides it with 16.
+InfoTok-TokenBench-256,TokenBench,16,256,256,,paper-specific 256x256 clips,InfoTok Table 1 protocol; BPP16 is divided by 16 for per-frame bpp.,https://arxiv.org/abs/2512.16975,Kept separate from the Cosmos TokenBench protocol.
+InfoTok-DAVIS-256,DAVIS,16,256,256,,paper-specific 256x256 clips,InfoTok Table 1 protocol; BPP16 is divided by 16 for per-frame bpp.,https://arxiv.org/abs/2512.16975,Kept separate from the Cosmos DAVIS protocol.
+UCF101-16x128,UCF-101,16,128,128,,16x128x128 clips,Adaptive-token evaluation protocol used by AdapTok.,https://arxiv.org/abs/2505.17011,
+WebVid-16x128,WebVid,16,128,128,,16x128x128 clips,Official EVATok WebVid S-B checkpoint protocol.,https://github.com/HKU-MMLab/EVATok,
+UCF101-K600-16x128,UCF-101,16,128,128,,16x128x128 clips,Official EVATok UCF plus Kinetics-600 S-B checkpoint protocol.,https://github.com/HKU-MMLab/EVATok,
+Pexels-256,Pexels,,256,256,8,256x256 at 8 FPS,HiTVideo validation protocol.,https://arxiv.org/abs/2503.11513,
+UCF101-BSQ-train,UCF-101,,,,,split-1 training set,BSQ-ViT Table 2 train reconstruction evaluation.,https://arxiv.org/abs/2406.07548,
+UCF101-BSQ-val,UCF-101,,,,,split-1 validation set,BSQ-ViT Table 2 validation reconstruction evaluation.,https://arxiv.org/abs/2406.07548,
+MCL-JCV-640x360,MCL-JCV,,640,360,,640x360 clips,BSQ-ViT Table 4b video compression evaluation.,https://arxiv.org/abs/2406.07548,MS-SSIM is retained in notes rather than inserted into the SSIM column.
+UCF101-128f-128,UCF-101,128,128,128,,128-frame 128x128 clips,CoordTok supplementary long-video reconstruction protocol.,https://openaccess.thecvf.com/content/CVPR2025/html/Jang_Efficient_Long_Video_Tokenization_via_Coordinate-based_Patch_Reconstruction_CVPR_2025_paper.html,
+UCF101-16f-256,UCF-101,16,256,256,,16-frame 256x256 clips,TivTok reconstruction protocol.,https://arxiv.org/abs/2606.17590,
+DAVIS-1080p-AToken,DAVIS,,,,,1080p benchmark clips,AToken supplementary Table 10 protocol.,https://arxiv.org/abs/2509.14476,
+TokenBench-720p-AToken,TokenBench,,,,,720p benchmark clips,AToken supplementary Table 10 protocol.,https://arxiv.org/abs/2509.14476,
+MCL-JCV-512-ProMAG,MCL-JCV,,512,512,,512x512 clips,ProMAG 16-channel reconstruction evaluation.,https://arxiv.org/abs/2501.05442,
+DAVIS-512-ProMAG,DAVIS,,512,512,,512x512 clips,ProMAG 16-channel reconstruction evaluation.,https://arxiv.org/abs/2501.05442,
+WebVid-25f-256-PyraTok,WebVid,25,256,256,,25-frame 256x256 clips,PyraTok Table 1 reconstruction protocol.,https://openaccess.thecvf.com/content/CVPR2026/html/Susladkar_PyraTok_Language-Aligned_Pyramidal_Tokenizer_for_Video_Understanding_and_Generation_CVPR_2026_paper.html,
